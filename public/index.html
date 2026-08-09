@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lepto Live &mdash; Simple Live Classroom</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css" />
+  <style>body { font-family: 'Inter', sans-serif; }</style>
+</head>
+<body class="min-h-screen text-slate-100 flex flex-col">
+
+  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2"></div>
+
+  <main class="flex-1 flex items-center justify-center px-4">
+    <div class="w-full max-w-md">
+
+      <div class="text-center mb-10">
+        <div class="inline-flex items-center gap-2 mb-3">
+          <span class="pulse-dot bg-teal-400"></span>
+          <span class="text-xs uppercase tracking-widest text-teal-400 font-semibold">Live &amp; direct, no accounts</span>
+        </div>
+        <h1 class="text-4xl font-extrabold tracking-tight">Lepto <span class="text-teal-400">Live</span></h1>
+        <p class="text-slate-400 mt-2">A lightweight classroom for coding lessons &mdash; mic, screen share, that&rsquo;s it.</p>
+      </div>
+
+      <div class="bg-[var(--lepto-panel)] border border-slate-800 rounded-2xl p-6 shadow-xl space-y-6">
+
+        <!-- Create class -->
+        <div>
+          <button id="create-class-btn"
+            class="w-full bg-teal-500 hover:bg-teal-400 active:bg-teal-500 text-slate-900 font-semibold py-3 rounded-xl transition-colors flex items-center justify-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+            Create Class
+          </button>
+          <p class="text-xs text-slate-500 mt-2 text-center">Start a new classroom as the teacher.</p>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div class="h-px flex-1 bg-slate-800"></div>
+          <span class="text-xs text-slate-600 uppercase tracking-wider">or</span>
+          <div class="h-px flex-1 bg-slate-800"></div>
+        </div>
+
+        <!-- Join class -->
+        <form id="join-class-form" class="space-y-3">
+          <label for="room-code-input" class="block text-sm text-slate-400">Enter Classroom Code</label>
+          <input
+            id="room-code-input"
+            type="text"
+            placeholder="MERN-8F42K"
+            autocomplete="off"
+            spellcheck="false"
+            maxlength="12"
+            class="w-full font-mono-code uppercase bg-slate-900 border border-slate-700 focus:border-teal-400 focus:ring-1 focus:ring-teal-400 outline-none rounded-xl px-4 py-3 text-center text-lg tracking-widest placeholder:text-slate-600"
+          />
+          <button type="submit"
+            class="w-full bg-slate-800 hover:bg-slate-700 active:bg-slate-800 text-slate-100 font-semibold py-3 rounded-xl transition-colors flex items-center justify-center gap-2 border border-slate-700">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg>
+            Join Class
+          </button>
+        </form>
+      </div>
+
+      <p class="text-center text-xs text-slate-600 mt-8">No sign-up. No recordings. Just class.</p>
+    </div>
+  </main>
+
+  <script src="/js/common.js"></script>
+  <script>
+    const { toast, normalizeRoomId, generateClientRoomIdHint } = window.Lepto;
+
+    document.getElementById('create-class-btn').addEventListener('click', () => {
+      const roomId = generateClientRoomIdHint();
+      window.location.href = `/teacher.html?room=${encodeURIComponent(roomId)}&fresh=1`;
+    });
+
+    document.getElementById('join-class-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('room-code-input');
+      const roomId = normalizeRoomId(input.value);
+      if (!roomId) {
+        toast('Enter a classroom code to continue.', 'error');
+        return;
+      }
+      window.location.href = `/student.html?room=${encodeURIComponent(roomId)}`;
+    });
+
+    // Allow typing lowercase and auto-uppercase as you go.
+    document.getElementById('room-code-input').addEventListener('input', (e) => {
+      const cursor = e.target.selectionStart;
+      e.target.value = e.target.value.toUpperCase();
+      e.target.setSelectionRange(cursor, cursor);
+    });
+  </script>
+</body>
+</html>

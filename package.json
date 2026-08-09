@@ -1,0 +1,19 @@
+{
+  "name": "lepto-live-classroom",
+  "version": "1.0.0",
+  "description": "Lightweight live online classroom app (teacher broadcast + up to ~20 students) built with Express, ws, and native WebRTC.",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "nodemon server/server.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.19.2",
+    "ws": "^8.18.0",
+    "dotenv": "^16.4.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.4"
+  }
+}

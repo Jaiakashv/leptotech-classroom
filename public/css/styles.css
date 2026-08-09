@@ -1,0 +1,92 @@
+/* styles.css
+   Small hand-written layer on top of Tailwind (loaded via CDN in each
+   HTML page). Tailwind utility classes handle almost everything; this
+   file only holds the few things Tailwind utilities can't express
+   cleanly: the brand wordmark, the live "pulse" dot, and the room-code
+   monospace chip.
+*/
+
+:root {
+  --lepto-bg: #0b1220;
+  --lepto-panel: #121b2e;
+  --lepto-accent: #5eead4;   /* teal - "live signal" */
+  --lepto-accent-dim: #14b8a6;
+  --lepto-danger: #f87171;
+  --lepto-warn: #fbbf24;
+}
+
+body {
+  background-color: var(--lepto-bg);
+  background-image:
+    radial-gradient(circle at 15% 0%, rgba(94, 234, 212, 0.06), transparent 40%),
+    radial-gradient(circle at 85% 100%, rgba(94, 234, 212, 0.04), transparent 40%);
+}
+
+.font-mono-code {
+  font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 0.05em;
+}
+
+/* Pulsing live indicator dot */
+.pulse-dot {
+  position: relative;
+  display: inline-block;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 9999px;
+}
+.pulse-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: inherit;
+  animation: pulse-ring 1.8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 0.6; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+
+/* Toast notifications */
+.toast {
+  animation: toast-in 0.2s ease-out;
+}
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #1f2b45; border-radius: 9999px; }
+
+/* Chat bubbles */
+.chat-bubble {
+  max-width: 85%;
+  border-radius: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  word-break: break-word;
+}
+.chat-bubble.self {
+  background: rgba(94, 234, 212, 0.12);
+  border: 1px solid rgba(94, 234, 212, 0.3);
+  margin-left: auto;
+}
+.chat-bubble.other {
+  background: #0f1830;
+  border: 1px solid #1f2b45;
+}
+.chat-bubble.teacher-msg {
+  border-color: rgba(94, 234, 212, 0.5);
+}
+
+/* Raised-hand pulse on roster rows */
+.hand-raised-badge {
+  animation: hand-wave 1.2s ease-in-out infinite;
+}
+@keyframes hand-wave {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-12deg); }
+  75% { transform: rotate(12deg); }
+}
