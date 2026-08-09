@@ -79,6 +79,28 @@
     <div class="bg-[var(--lepto-panel)] border border-slate-800 rounded-2xl overflow-hidden">
       <div class="aspect-video bg-slate-950/60 flex items-center justify-center relative">
         <video id="remote-screen" class="w-full h-full object-contain hidden" autoplay playsinline></video>
+        <button
+  id="fullscreen-btn"
+  type="button"
+  class="hidden absolute top-3 right-3 bg-white text-black hover:bg-slate-800 rounded-full p-2 shadow-xl transition"
+  title="Maximize screen"
+>
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    class="w-5 h-5"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M8 3H5a2 2 0 0 0-2 2v3"/>
+    <path d="M16 3h3a2 2 0 0 1 2 2v3"/>
+    <path d="M8 21H5a2 2 0 0 1-2-2v-3"/>
+    <path d="M16 21h3a2 2 0 0 0 2-2v-3"/>
+  </svg>
+</button>
         <div id="screen-placeholder" class="text-center text-slate-600">
           <svg xmlns="http://www.w3.org/2000/svg" class="w-12 h-12 mx-auto mb-2 opacity-50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
           <p class="text-sm">Waiting for the teacher to share their screen</p>

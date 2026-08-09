@@ -23,6 +23,7 @@
     audioStatus: document.getElementById('audio-status'),
     remoteAudio: document.getElementById('remote-audio'),
     remoteScreen: document.getElementById('remote-screen'),
+    fullscreenBtn: document.getElementById('fullscreen-btn'),
     screenPlaceholder: document.getElementById('screen-placeholder'),
     leaveBtn: document.getElementById('leave-class-btn'),
     raiseHandBtn: document.getElementById('raise-hand-btn'),
@@ -66,9 +67,11 @@
       } else if (track.kind === 'video') {
         els.remoteScreen.srcObject = stream;
         els.remoteScreen.classList.remove('hidden');
+        els.fullscreenBtn.classList.remove('hidden');
         els.screenPlaceholder.classList.add('hidden');
         track.addEventListener('ended', () => {
           els.remoteScreen.classList.add('hidden');
+          els.fullscreenBtn.classList.add('hidden');
           els.screenPlaceholder.classList.remove('hidden');
           els.screenPlaceholder.querySelector('p').textContent = 'Screen sharing stopped';
           toast('Screen sharing stopped.', 'info');
@@ -251,6 +254,26 @@
   window.addEventListener('beforeunload', () => {
     socket.send({ type: 'leave' });
     rtc.close();
+  });
+
+  els.fullscreenBtn.addEventListener('click', async () => {
+    const container = els.remoteScreen.parentElement;
+    if (!container) return;
+
+    try {
+      if (document.fullscreenElement === container) {
+        await document.exitFullscreen();
+      } else if (container.requestFullscreen) {
+        await container.requestFullscreen();
+      } else if (container.webkitRequestFullscreen) {
+        await container.webkitRequestFullscreen();
+      } else if (container.mozRequestFullScreen) {
+        await container.mozRequestFullScreen();
+      }
+    } catch (err) {
+      console.warn('Fullscreen request failed', err);
+      toast('Unable to enter fullscreen mode.', 'error');
+    }
   });
 
   els.nameGateForm.addEventListener('submit', (e) => {
